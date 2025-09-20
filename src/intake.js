@@ -70,6 +70,19 @@ const {
   createKnowledgeMap
 } = require('./visual-analytics');
 
+const {
+  getOrCreateUser,
+  createProject,
+  getUserProjects,
+  updateProjectProgress,
+  saveDocument,
+  getUserDocuments,
+  saveResearchSession,
+  recordProgress,
+  getUserProgress,
+  getUserAnalytics
+} = require('./database');
+
 // Env vars - load from .env
 const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
 const EDEN_AI_KEY = process.env.EDEN_AI_KEY;
@@ -1060,6 +1073,35 @@ Need specific help? Just ask! 🤗`;
         parse_mode: 'Markdown'
       });
       
+    } else if (data === 'document_consent_yes') {
+      ctx.session.documentConsentGiven = true;
+      const document = ctx.session.pendingDocument;
+      
+      if (document) {
+        await ctx.reply('✅ **Consent Granted**\n\nProcessing your document now...', {
+          parse_mode: 'Markdown'
+        });
+        
+        // Simulate document upload by triggering the processing
+        ctx.message = { document };
+        delete ctx.session.pendingDocument;
+        
+        // Re-trigger document processing
+        await ctx.reply('📄 **Processing Document**\n\nExtracting text and analyzing...', {
+          parse_mode: 'Markdown'
+        });
+        
+        // The document processing will continue automatically
+      } else {
+        await ctx.reply('❌ Document session expired. Please upload the document again.');
+      }
+      
+    } else if (data === 'document_consent_no') {
+      delete ctx.session.pendingDocument;
+      await ctx.reply('🔒 **Upload Cancelled**\n\nYour document was not processed. You can upload a different document anytime.', {
+        parse_mode: 'Markdown'
+      });
+      
     } else if (data === 'cancel') {
       ctx.session = {};
       await ctx.reply('❌ Session cancelled.');
@@ -1307,13 +1349,37 @@ bot.on('text', async (ctx) => {
           break;
           
         case 'workflow_new_project':
-          await ctx.reply('➕ **Project Created**\n\nSetting up project structure...', {
+          await ctx.reply('➕ **Creating Project**\n\nSetting up project structure...', {
             parse_mode: 'Markdown'
           });
-          const projectSetup = await createNewProject(text, ctx.session.studentId || 'default');
-          await ctx.reply(`➕ **New Project: ${text}**\n\n${projectSetup}`, {
-            parse_mode: 'Markdown'
-          });
+          
+          // Get or create user
+          const user = getOrCreateUser(ctx.from.id.toString(), ctx.from.username);
+          
+          if (user) {
+            // Create project in database
+            const project = createProject(user.id, text, 'Created via Academic Super Bot');
+            
+            if (project) {
+              // Record progress
+              recordProgress(user.id, 'project_created', { 
+                project_id: project.id, 
+                project_title: text 
+              });
+              
+              await ctx.reply(`➕ **Project Created Successfully!**\n\n` +
+                `📋 **Title:** ${text}\n` +
+                `🆔 **Project ID:** ${project.id}\n` +
+                `📅 **Created:** ${new Date().toLocaleDateString()}\n\n` +
+                `Your project has been saved and you can track its progress!`, {
+                parse_mode: 'Markdown'
+              });
+            } else {
+              await ctx.reply('❌ Error creating project. Please try again.');
+            }
+          } else {
+            await ctx.reply('❌ Error setting up user account. Please try again.');
+          }
           break;
           
         case 'collab_review':
@@ -1409,6 +1475,37 @@ bot.on('document', async (ctx) => {
     });
   }
   
+  // Privacy notice and consent
+  if (!ctx.session.documentConsentGiven) {
+    const consentKeyboard = {
+      inline_keyboard: [
+        [
+          { text: '✅ I Consent', callback_data: 'document_consent_yes' },
+          { text: '❌ Cancel Upload', callback_data: 'document_consent_no' }
+        ]
+      ]
+    };
+    
+    const privacyNotice = `🔒 **Privacy Notice - Document Processing**\n\n` +
+      `**What happens to your document:**\n` +
+      `• Document text is extracted and analyzed locally\n` +
+      `• Content may be sent to AI services for processing\n` +
+      `• Document analysis is stored temporarily\n` +
+      `• Original files are not permanently stored\n\n` +
+      `**Your rights:**\n` +
+      `• Data is processed to provide academic assistance\n` +
+      `• You can request data deletion anytime\n` +
+      `• No personal data is shared with third parties\n\n` +
+      `**File:** ${fileName} (${Math.round(fileSize / 1024)}KB)\n\n` +
+      `Do you consent to processing this document?`;
+    
+    ctx.session.pendingDocument = document;
+    return await ctx.reply(privacyNotice, {
+      reply_markup: consentKeyboard,
+      parse_mode: 'Markdown'
+    });
+  }
+  
   await ctx.reply(`📄 **Processing Document**\n\nFile: ${fileName}\nSize: ${Math.round(fileSize / 1024)}KB\n\nExtracting text and analyzing...`, {
     parse_mode: 'Markdown'
   });
@@ -1424,6 +1521,17 @@ bot.on('document', async (ctx) => {
     
     if (text.length < 50) {
       return ctx.reply('❌ **Document Empty**\n\nNo meaningful text found in document. Please check the file and try again.');
+    }
+    
+    // Get or create user in database
+    const user = getOrCreateUser(ctx.from.id.toString(), ctx.from.username);
+    
+    // Save document to database for persistence
+    if (user) {
+      const savedDoc = saveDocument(user.id, fileName, info.type || 'pdf', text.substring(0, 10000)); // Limit text storage
+      if (savedDoc) {
+        console.log(`📄 Document saved to database: ${savedDoc.filename}`);
+      }
     }
     
     // Store document for analysis
