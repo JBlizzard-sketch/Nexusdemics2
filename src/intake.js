@@ -192,16 +192,295 @@ bot.use(async (ctx, next) => {
 
 // Command: /start - Start session with menu
 bot.start(async (ctx) => {
-  // Comment: Interactive menu for user type, human-in-the-loop confirmation.
+  // Enhanced welcome with super bot features
+  const welcomeMessage = `
+🎓 **Welcome to the Academic Super Bot!** 🤖
+
+I'm your comprehensive research assistant with advanced AI capabilities.
+
+**🚀 Choose Your Experience:**
+• **Quick Start**: Upload documents, get instant analysis
+• **Expert Mode**: Access all advanced research tools
+• **Collaboration**: Connect with peers and experts
+
+**✨ What Makes Me Super:**
+📚 Document Intelligence (PDF processing)
+🔍 Advanced Research Discovery
+✍️ Smart Writing Assistant
+📋 Workflow Automation
+🤝 Collaboration Tools
+📊 Visual Analytics
+
+Ready to transform your research workflow?`;
+
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Student (Direct)', callback_data: 'type_student' }],
-      [{ text: 'Tutor (Manage Students)', callback_data: 'type_tutor' }],
-      [{ text: 'Guest (Anonymous)', callback_data: 'type_guest' }],
-      [{ text: 'Cancel', callback_data: 'cancel' }]
+      [
+        { text: '🚀 Quick Start', callback_data: 'quickstart' },
+        { text: '🎓 Expert Mode', callback_data: 'expert_mode' }
+      ],
+      [
+        { text: '📚 Upload Document', callback_data: 'upload_doc' },
+        { text: '🔍 Research Tools', callback_data: 'research_menu' }
+      ],
+      [
+        { text: '✍️ Writing Help', callback_data: 'writing_menu' },
+        { text: '📋 Project Management', callback_data: 'workflow_menu' }
+      ],
+      [
+        { text: '🤝 Collaboration', callback_data: 'collab_menu' },
+        { text: '📊 Analytics', callback_data: 'visual_menu' }
+      ],
+      [
+        { text: '❓ Help & Commands', callback_data: 'help' }
+      ]
     ]
   };
-  ctx.reply('Welcome to the Academic Bot! Choose your mode:', { reply_markup: keyboard });
+  await ctx.reply(welcomeMessage, { 
+    reply_markup: keyboard,
+    parse_mode: 'Markdown'
+  });
+});
+
+// Command: /research - Advanced research discovery
+bot.command('research', async (ctx) => {
+  const researchMenu = `
+🔍 **Advanced Research Discovery** 📚
+
+Choose your research approach:
+
+**Literature & Discovery:**
+• Find trending papers in your field
+• Discover research gaps and opportunities
+• Analyze citation networks and impact
+• Cross-disciplinary connection mapping
+
+**Search & Analysis:**
+• Comprehensive literature searches
+• Paper quality assessment
+• Methodology analysis and comparison
+• Future research direction identification
+
+What would you like to explore?
+  `;
+  
+  await ctx.reply(researchMenu, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '📈 Find Trending Papers', callback_data: 'research_trending' },
+          { text: '🔍 Literature Search', callback_data: 'research_search' }
+        ],
+        [
+          { text: '🕳️ Research Gaps', callback_data: 'research_gaps' },
+          { text: '🌐 Citation Network', callback_data: 'research_citations' }
+        ],
+        [
+          { text: '🔗 Cross-Disciplinary', callback_data: 'research_cross' },
+          { text: '📊 Paper Quality', callback_data: 'research_quality' }
+        ]
+      ]
+    }
+  });
+});
+
+// Command: /writing - Smart writing assistance
+bot.command('writing', async (ctx) => {
+  const writingMenu = `
+✍️ **Smart Writing Assistant** 📝
+
+Transform your academic writing with AI-powered assistance:
+
+**Style & Quality:**
+• Academic writing style analysis
+• Clarity and readability improvement
+• Grammar and structure optimization
+• Citation format checking
+
+**Content Enhancement:**
+• Argument strength analysis
+• Evidence gap identification
+• Transition and flow improvement
+
+Upload your text or start typing to begin!
+  `;
+  
+  await ctx.reply(writingMenu, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '📝 Analyze Style', callback_data: 'writing_style' },
+          { text: '🎯 Improve Clarity', callback_data: 'writing_clarity' }
+        ],
+        [
+          { text: '📚 Check Citations', callback_data: 'writing_citations' },
+          { text: '💪 Strengthen Arguments', callback_data: 'writing_arguments' }
+        ]
+      ]
+    }
+  });
+});
+
+// Command: /workflow - Project and workflow automation
+bot.command('workflow', async (ctx) => {
+  const workflowMenu = `
+📋 **Workflow Automation & Project Management** ⚙️
+
+Streamline your research projects with smart automation:
+
+**Project Planning:**
+• Research project timelines
+• Milestone and deadline tracking
+• Progress monitoring and alerts
+
+**Analytics & Insights:**
+• Project progress dashboards
+• Time allocation analysis
+• Productivity insights
+
+Ready to organize your research workflow?
+  `;
+  
+  await ctx.reply(workflowMenu, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '📅 Create Timeline', callback_data: 'workflow_timeline' },
+          { text: '📊 Progress Dashboard', callback_data: 'workflow_progress' }
+        ],
+        [
+          { text: '📋 My Projects', callback_data: 'workflow_projects' },
+          { text: '⚙️ Settings', callback_data: 'workflow_settings' }
+        ]
+      ]
+    }
+  });
+});
+
+// Command: /collab - Collaboration tools
+bot.command('collab', async (ctx) => {
+  const collabMenu = `
+🤝 **Collaboration Tools & Networking** 👥
+
+Enhance your research collaboration:
+
+**Peer Review & Feedback:**
+• Anonymous peer review setup
+• Structured feedback collection
+• Review quality assessment
+
+**Research Networking:**
+• Expert finder and matching
+• Collaboration opportunity discovery
+• Research community connections
+
+Build stronger research partnerships!
+  `;
+  
+  await ctx.reply(collabMenu, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '👁️ Peer Review', callback_data: 'collab_review' },
+          { text: '🔍 Find Experts', callback_data: 'collab_experts' }
+        ],
+        [
+          { text: '🌐 Network Building', callback_data: 'collab_network' },
+          { text: '📊 Analytics', callback_data: 'collab_analytics' }
+        ]
+      ]
+    }
+  });
+});
+
+// Command: /visualize - Visual analytics and dashboards  
+bot.command('visualize', async (ctx) => {
+  const visualMenu = `
+📊 **Visual Analytics & Dashboards** 📈
+
+Transform your research data into insights:
+
+**Research Analytics:**
+• Progress tracking dashboards
+• Citation impact visualization
+• Research trend analysis charts
+
+**Data Visualization:**
+• Custom chart generation
+• Interactive data exploration
+• Research metrics dashboards
+
+See your research in a whole new way!
+  `;
+  
+  await ctx.reply(visualMenu, {
+    parse_mode: 'Markdown',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '📈 Progress Dashboard', callback_data: 'visual_progress' },
+          { text: '📊 Citation Analysis', callback_data: 'visual_citations' }
+        ],
+        [
+          { text: '🎯 Goal Tracking', callback_data: 'visual_goals' },
+          { text: '📋 Custom Charts', callback_data: 'visual_custom' }
+        ]
+      ]
+    }
+  });
+});
+
+// Command: /help - Show help information
+bot.command('help', async (ctx) => {
+  const helpMessage = `
+❓ **Academic Super Bot - Help Guide** 📚
+
+**🔧 Main Commands:**
+/start - Main menu and welcome
+/research - Advanced research discovery
+/writing - Smart writing assistant  
+/workflow - Project management tools
+/collab - Collaboration features
+/visualize - Analytics and dashboards
+/help - Show this help message
+
+**📚 Document Features:**
+• Upload PDFs for instant analysis
+• Extract key insights and data
+• Generate summaries and questions
+• Chat with your documents
+
+**🎯 Quick Actions:**
+• Upload any document to start
+• Type research questions directly
+• Use voice messages for convenience
+• Send images with text for OCR
+
+**🔒 Privacy & Security:**
+Your documents are processed securely. Personal data is not stored permanently.
+
+**💡 Pro Tips:**
+• Be specific in your research queries
+• Upload multiple documents for comparison
+• Use the collaboration tools for peer review
+• Check progress dashboards regularly
+• Use /exit to leave document chat mode
+
+**🚀 Getting Started:**
+1. Upload a PDF document or type /start
+2. Choose your workflow (Quick Start or Expert Mode)
+3. Explore the advanced features through the menus
+4. Ask questions about your research
+
+Need specific help? Just ask! 🤗`;
+
+  await ctx.reply(helpMessage, {
+    parse_mode: 'Markdown'
+  });
 });
 
 // Handle all callback queries
@@ -452,6 +731,335 @@ bot.on('callback_query', async (ctx) => {
         await ctx.reply(`❌ Error processing document ${action}. Please try again.`);
       }
       
+    } else if (data === 'quickstart') {
+      await ctx.reply('🚀 **Quick Start Mode Activated!**\n\nUpload a PDF document to begin instant analysis, or type your research question directly.\n\n💡 **Pro Tip**: I can process academic papers, extract key insights, and answer questions about your documents.', {
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'expert_mode') {
+      const expertKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '🔍 Research Discovery', callback_data: 'research_menu' },
+            { text: '✍️ Writing Assistant', callback_data: 'writing_menu' }
+          ],
+          [
+            { text: '📋 Workflow Management', callback_data: 'workflow_menu' },
+            { text: '🤝 Collaboration Tools', callback_data: 'collab_menu' }
+          ],
+          [
+            { text: '📊 Visual Analytics', callback_data: 'visual_menu' },
+            { text: '📚 Document Intelligence', callback_data: 'upload_doc' }
+          ]
+        ]
+      };
+      await ctx.reply('🎓 **Expert Mode**: Access to all advanced features\n\nChoose your area of focus:', {
+        reply_markup: expertKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'research_menu' || data === 'research_trending') {
+      await ctx.reply('📈 **Finding Trending Papers**\n\nPlease specify your research field or topic for trend analysis:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_trending';
+      
+    } else if (data === 'research_search') {
+      await ctx.reply('🔍 **Literature Search**\n\nDescribe your research question or topic for comprehensive literature search:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_search';
+      
+    } else if (data === 'research_gaps') {
+      await ctx.reply('🕳️ **Research Gap Analysis**\n\nProvide your research area or upload a paper to identify potential research gaps:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_gaps';
+      
+    } else if (data === 'research_citations') {
+      await ctx.reply('🌐 **Citation Network Analysis**\n\nProvide a paper title or DOI to analyze its citation network:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_citations';
+      
+    } else if (data === 'research_cross') {
+      await ctx.reply('🔗 **Cross-Disciplinary Discovery**\n\nDescribe your field to find connections with other disciplines:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_cross';
+      
+    } else if (data === 'research_quality') {
+      await ctx.reply('📊 **Paper Quality Assessment**\n\nUpload a paper or provide details for quality assessment:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'research_quality';
+      
+    } else if (data === 'writing_menu' || data === 'writing_style') {
+      await ctx.reply('📝 **Writing Style Analysis**\n\nPaste your text or upload a document for academic writing analysis:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'writing_style';
+      
+    } else if (data === 'writing_clarity') {
+      await ctx.reply('🎯 **Clarity Improvement**\n\nShare your text for clarity and readability enhancement suggestions:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'writing_clarity';
+      
+    } else if (data === 'writing_citations') {
+      await ctx.reply('📚 **Citation Format Check**\n\nProvide your citations or bibliography for format verification:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'writing_citations';
+      
+    } else if (data === 'writing_arguments') {
+      await ctx.reply('💪 **Argument Strength Analysis**\n\nShare your argument or thesis statement for strength assessment:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'writing_arguments';
+      
+    } else if (data === 'workflow_menu') {
+      // Show workflow main menu
+      const workflowKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '📅 Create Timeline', callback_data: 'workflow_timeline' },
+            { text: '📊 Progress Dashboard', callback_data: 'workflow_progress' }
+          ],
+          [
+            { text: '📋 My Projects', callback_data: 'workflow_projects' },
+            { text: '⚙️ Settings', callback_data: 'workflow_settings' }
+          ]
+        ]
+      };
+      await ctx.reply('📋 **Workflow Management**\n\nChoose your workflow action:', {
+        reply_markup: workflowKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'workflow_timeline') {
+      // Present timeframe choices
+      const timeframeKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '2 Weeks', callback_data: 'timeline_2weeks' },
+            { text: '1 Month', callback_data: 'timeline_1month' }
+          ],
+          [
+            { text: '3 Months', callback_data: 'timeline_3months' },
+            { text: '6 Months', callback_data: 'timeline_6months' }
+          ],
+          [
+            { text: 'Custom Timeline', callback_data: 'timeline_custom' }
+          ]
+        ]
+      };
+      await ctx.reply('📅 **Timeline Duration**\n\nSelect your project timeline:', {
+        reply_markup: timeframeKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'workflow_progress') {
+      await ctx.reply('📊 **Progress Dashboard**\n\nGenerating your research progress overview...', {
+        parse_mode: 'Markdown'
+      });
+      try {
+        const progressData = await generateProgressDashboard(ctx.session.studentId || 'default');
+        await ctx.reply(`📊 **Your Research Progress**\n\n${progressData}`, {
+          parse_mode: 'Markdown'
+        });
+      } catch (error) {
+        await ctx.reply('❌ Error generating progress dashboard. Please try again.');
+      }
+      
+    } else if (data === 'workflow_projects') {
+      await ctx.reply('📋 **Project Management**\n\nView or create research projects:', {
+        parse_mode: 'Markdown',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '➕ New Project', callback_data: 'workflow_new_project' },
+              { text: '📋 View Projects', callback_data: 'workflow_view_projects' }
+            ]
+          ]
+        }
+      });
+      
+    } else if (data === 'workflow_new_project') {
+      await ctx.reply('➕ **Create New Project**\n\nProvide project name and description:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'workflow_new_project';
+      
+    } else if (data === 'collab_menu') {
+      // Show collaboration main menu
+      const collabKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '👁️ Peer Review', callback_data: 'collab_review' },
+            { text: '🔍 Find Experts', callback_data: 'collab_experts' }
+          ],
+          [
+            { text: '🌐 Network Building', callback_data: 'collab_network' },
+            { text: '📊 Analytics', callback_data: 'collab_analytics' }
+          ]
+        ]
+      };
+      await ctx.reply('🤝 **Collaboration Tools**\n\nChoose your collaboration action:', {
+        reply_markup: collabKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'collab_review') {
+      await ctx.reply('👁️ **Peer Review Setup**\n\nUpload a document for peer review or describe your review needs:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'collab_review';
+      
+    } else if (data === 'collab_experts') {
+      await ctx.reply('🔍 **Expert Finder**\n\nDescribe your research area to find relevant experts:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'collab_experts';
+      
+    } else if (data === 'collab_network') {
+      await ctx.reply('🌐 **Network Building**\n\nAnalyzing research networks and collaboration opportunities...', {
+        parse_mode: 'Markdown'
+      });
+      try {
+        const networkAnalysis = await performNetworkAnalysis(ctx.session.userField || 'general');
+        await ctx.reply(`🌐 **Network Analysis**\n\n${networkAnalysis}`, {
+          parse_mode: 'Markdown'
+        });
+      } catch (error) {
+        await ctx.reply('❌ Error analyzing network. Please try again.');
+      }
+      
+    } else if (data === 'collab_analytics') {
+      await ctx.reply('📊 **Collaboration Analytics**\n\nGenerating collaboration insights...', {
+        parse_mode: 'Markdown'
+      });
+      try {
+        const collabData = await generateCollaborationAnalytics(ctx.session.studentId || 'default');
+        await ctx.reply(`📊 **Collaboration Report**\n\n${collabData}`, {
+          parse_mode: 'Markdown'
+        });
+      } catch (error) {
+        await ctx.reply('❌ Error generating analytics. Please try again.');
+      }
+      
+    } else if (data === 'workflow_settings') {
+      const settingsKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '⏰ Notification Settings', callback_data: 'workflow_notifications' },
+            { text: '📊 Dashboard Preferences', callback_data: 'workflow_dashboard_prefs' }
+          ],
+          [
+            { text: '🔄 Auto-sync Options', callback_data: 'workflow_autosync' },
+            { text: '🎯 Goal Settings', callback_data: 'workflow_goal_settings' }
+          ]
+        ]
+      };
+      await ctx.reply('⚙️ **Workflow Settings**\n\nCustomize your research workflow preferences:', {
+        reply_markup: settingsKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'visual_custom') {
+      await ctx.reply('📋 **Custom Chart Generator**\n\nDescribe the type of chart you need (e.g., "Progress over time", "Citation trends", "Collaboration network"):', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'visual_custom';
+      
+    } else if (data === 'visual_menu') {
+      // Show visual analytics main menu
+      const visualKeyboard = {
+        inline_keyboard: [
+          [
+            { text: '📈 Progress Dashboard', callback_data: 'visual_progress' },
+            { text: '📊 Citation Analysis', callback_data: 'visual_citations' }
+          ],
+          [
+            { text: '🎯 Goal Tracking', callback_data: 'visual_goals' },
+            { text: '📋 Custom Charts', callback_data: 'visual_custom' }
+          ]
+        ]
+      };
+      await ctx.reply('📊 **Visual Analytics**\n\nChoose your visualization type:', {
+        reply_markup: visualKeyboard,
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'visual_progress') {
+      await ctx.reply('📈 **Progress Visualization**\n\nGenerating visual analytics...', {
+        parse_mode: 'Markdown'
+      });
+      try {
+        const visualData = await generateProgressVisualization(ctx.session.studentId || 'default');
+        await ctx.reply(`📈 **Visual Progress Report**\n\n${visualData}`, {
+          parse_mode: 'Markdown'
+        });
+      } catch (error) {
+        await ctx.reply('❌ Error generating visualization. Please try again.');
+      }
+      
+    } else if (data === 'visual_citations') {
+      await ctx.reply('📊 **Citation Analysis**\n\nProvide paper details for citation impact visualization:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'visual_citations';
+      
+    } else if (data === 'visual_goals') {
+      await ctx.reply('🎯 **Goal Tracking**\n\nDefine your research goals for visual tracking:', {
+        parse_mode: 'Markdown'
+      });
+      ctx.session.awaitingInput = 'visual_goals';
+      
+    } else if (data === 'upload_doc') {
+      await ctx.reply('📚 **Document Upload**\n\n📄 **Supported formats**: PDF, TXT, DOC, DOCX\n🔒 **Privacy**: Documents are processed securely\n⚡ **Features**: Extract text, analyze content, Q&A\n\n**Simply upload your document to begin!**', {
+        parse_mode: 'Markdown'
+      });
+      
+    } else if (data === 'help') {
+      const helpMessage = `
+❓ **Help & Commands** 📚
+
+**🔧 Main Commands:**
+/start - Main menu and welcome
+/research - Advanced research discovery
+/writing - Smart writing assistant  
+/workflow - Project management tools
+/collab - Collaboration features
+/visualize - Analytics and dashboards
+
+**📚 Document Features:**
+• Upload PDFs for instant analysis
+• Extract key insights and data
+• Generate summaries and questions
+• Chat with your documents
+
+**🎯 Quick Actions:**
+• Upload any document to start
+• Type research questions directly
+• Use voice messages for convenience
+• Send images with text for OCR
+
+**🔒 Privacy & Security:**
+Your documents are processed securely. Personal data is not stored permanently.
+
+**💡 Pro Tips:**
+• Be specific in your research queries
+• Upload multiple documents for comparison
+• Use the collaboration tools for peer review
+• Check progress dashboards regularly
+
+Need specific help? Just ask! 🤗`;
+
+      await ctx.reply(helpMessage, {
+        parse_mode: 'Markdown'
+      });
+      
     } else if (data === 'cancel') {
       ctx.session = {};
       await ctx.reply('❌ Session cancelled.');
@@ -465,11 +1073,55 @@ bot.on('callback_query', async (ctx) => {
   ctx.answerCbQuery();
 });
 
-// Handle text messages (aggregate and process)
+// Command: /exit - Exit special modes
+bot.command('exit', async (ctx) => {
+  if (ctx.session.documentChatMode) {
+    ctx.session.documentChatMode = false;
+    await ctx.reply('📚 **Document Chat Mode Ended**\n\nYou can now use regular commands again.', {
+      parse_mode: 'Markdown'
+    });
+  } else if (ctx.session.awaitingInput) {
+    ctx.session.awaitingInput = null;
+    await ctx.reply('❌ **Input Mode Cancelled**\n\nReturning to main menu.', {
+      parse_mode: 'Markdown'
+    });
+  } else {
+    await ctx.reply('ℹ️ **No Active Mode**\n\nYou can use /start to access the main menu.', {
+      parse_mode: 'Markdown'
+    });
+  }
+});
+
+// Handle screenshots (photos)
+bot.on('photo', async (ctx) => {
+  // Comment: OCR for screenshots of assignments.
+  const photo = ctx.message.photo[ctx.message.photo.length - 1]; // Largest size
+  const fileId = photo.file_id;
+  const fileResponse = await ctx.telegram.getFile(fileId);
+  const imageUrl = `https://api.telegram.org/file/bot${TELEGRAM_TOKEN}/${fileResponse.file_path}`;
+  
+  ctx.reply('Processing image...');
+  const ocrText = await performOCR(imageUrl);
+  ctx.session.messages = ctx.session.messages || [];
+  ctx.session.messages.push(`[OCR from image]: ${ocrText}`);
+  ctx.reply(`Image processed: ${ocrText.substring(0, 100)}... Added to request.`);
+});
+
+// Handle text messages with comprehensive input processing
 bot.on('text', async (ctx) => {
-  // Handle revision requests
+  const text = ctx.message.text;
+  
+  // Handle special commands first
+  if (text === '/exit' && ctx.session.documentChatMode) {
+    ctx.session.documentChatMode = false;
+    return ctx.reply('📚 **Document Chat Mode Ended**\n\nYou can now use regular commands again.', {
+      parse_mode: 'Markdown'
+    });
+  }
+  
+  // Handle revision requests (legacy functionality)
   if (ctx.session?.waitingForRevision) {
-    const revision = ctx.message.text;
+    const revision = text;
     await ctx.reply('🤖 Processing revision request...');
 
     try {
@@ -481,7 +1133,7 @@ bot.on('text', async (ctx) => {
         }],
         max_tokens: 500
       }, {
-        headers: { 'Authorization': `Bearer ${process.env.GROQ_KEY}` }
+        headers: { 'Authorization': `Bearer ${GROQ_KEY}` }
       });
 
       const suggestion = response.data.choices[0].message.content;
@@ -504,58 +1156,233 @@ bot.on('text', async (ctx) => {
     return;
   }
   
-  // Handle comment input for feedback
+  // Handle comment input for feedback (legacy functionality)
   if (ctx.session?.waitingForComment) {
-    const comment = ctx.message.text;
-    const { saveFeedback } = require('./delivery-monitoring');
-    const success = await saveFeedback(ctx.chat.id, 0, comment);
-    
-    if (success) {
+    const comment = text;
+    try {
+      await updateHistory(ctx.session.chatId, {
+        action: 'feedback_received',
+        comment: comment
+      }, ['feedback']);
       await ctx.reply('✅ Thank you for your feedback! We appreciate your input.');
-    } else {
+    } catch (error) {
       await ctx.reply('❌ Error saving feedback. Please try again.');
     }
     
     delete ctx.session.waitingForComment;
     return;
   }
-
-  // Comment: Aggregate multi-messages for full request.
-  if (ctx.session.isAggregating) {
-    ctx.session.messages.push(ctx.message.text);
-    ctx.reply('Added. Send "done" to finish, or continue adding more.');
-  } else {
-    ctx.session.isAggregating = true;
-    ctx.session.messages = [ctx.message.text];
-    ctx.session.currentTopic = ctx.message.text; // Store for source retrieval
-    
-    const keyboard = {
-      inline_keyboard: [
-        [{ text: '✅ Start Processing', callback_data: 'confirm_and_process' }],
-        [{ text: '📝 Add More Details', callback_data: 'add_more' }],
-        [{ text: '❌ Cancel', callback_data: 'cancel' }]
-      ]
-    };
-    
-    ctx.reply('Request received! I can help you with:\n• 🔍 Source retrieval\n• 📝 Draft generation\n• 📊 Plagiarism checking\n• 📄 Export to Word/PDF\n\nWhat would you like to do?', { 
-      reply_markup: keyboard
-    });
-  }
-});
-
-// Handle screenshots (photos)
-bot.on('photo', async (ctx) => {
-  // Comment: OCR for screenshots of assignments.
-  const photo = ctx.message.photo[ctx.message.photo.length - 1]; // Largest size
-  const fileId = photo.file_id;
-  const fileResponse = await ctx.telegram.getFile(fileId);
-  const imageUrl = `https://api.telegram.org/file/bot${TELEGRAM_TOKEN}/${fileResponse.file_path}`;
   
-  ctx.reply('Processing image...');
-  const ocrText = await performOCR(imageUrl);
+  // Document chat mode
+  if (ctx.session.documentChatMode && ctx.session.lastAnalyzedDocument) {
+    try {
+      await ctx.reply('💭 **Searching document...**\n\nFinding relevant information...', {
+        parse_mode: 'Markdown'
+      });
+      const answer = await chatWithDocument(ctx.session.lastAnalyzedDocument.text, text);
+      await ctx.reply(`💬 **Document Response**\n\n${answer}`, {
+        parse_mode: 'Markdown'
+      });
+    } catch (error) {
+      await ctx.reply('❌ Error processing your question. Please try again.');
+    }
+    return;
+  }
+  
+  // Process awaiting input
+  if (ctx.session.awaitingInput) {
+    const inputType = ctx.session.awaitingInput;
+    ctx.session.awaitingInput = null; // Clear state
+    
+    try {
+      switch (inputType) {
+        case 'research_trending':
+          await ctx.reply('📈 **Analyzing Trending Papers**\n\nSearching for current trends...', {
+            parse_mode: 'Markdown'
+          });
+          const trends = await discoverResearchTrends(text, 'recent');
+          await ctx.reply(`📈 **Research Trends: ${text}**\n\n${trends}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'research_search':
+          await ctx.reply('🔍 **Conducting Literature Search**\n\nSearching academic databases...', {
+            parse_mode: 'Markdown'
+          });
+          const searchResults = await conductLiteratureSearch(text, 'comprehensive');
+          await ctx.reply(`🔍 **Literature Search Results**\n\n${searchResults}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'research_gaps':
+          await ctx.reply('🕳️ **Analyzing Research Gaps**\n\nIdentifying opportunities...', {
+            parse_mode: 'Markdown'
+          });
+          const gaps = await identifyResearchGaps(text);
+          await ctx.reply(`🕳️ **Research Gap Analysis**\n\n${gaps}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'research_citations':
+          await ctx.reply('🌐 **Analyzing Citation Network**\n\nMapping research connections...', {
+            parse_mode: 'Markdown'
+          });
+          const citations = await analyzeCitationNetwork(text);
+          await ctx.reply(`🌐 **Citation Network Analysis**\n\n${citations}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'research_cross':
+          await ctx.reply('🔗 **Discovering Cross-Disciplinary Connections**\n\nExploring interdisciplinary links...', {
+            parse_mode: 'Markdown'
+          });
+          const connections = await discoverCrossDisciplinaryConnections(text);
+          await ctx.reply(`🔗 **Cross-Disciplinary Insights**\n\n${connections}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'research_quality':
+          await ctx.reply('📊 **Assessing Paper Quality**\n\nEvaluating research standards...', {
+            parse_mode: 'Markdown'
+          });
+          const quality = await assessPaperQuality(text);
+          await ctx.reply(`📊 **Quality Assessment**\n\n${quality}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'writing_style':
+          await ctx.reply('📝 **Analyzing Writing Style**\n\nEvaluating academic quality...', {
+            parse_mode: 'Markdown'
+          });
+          const styleAnalysis = await analyzeWritingStyle(text);
+          await ctx.reply(`📝 **Writing Style Analysis**\n\n${styleAnalysis}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'writing_clarity':
+          await ctx.reply('🎯 **Improving Clarity**\n\nGenerating enhancement suggestions...', {
+            parse_mode: 'Markdown'
+          });
+          const improvements = await suggestWritingImprovements(text, 'clarity');
+          await ctx.reply(`🎯 **Clarity Improvements**\n\n${improvements}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'writing_citations':
+          await ctx.reply('📚 **Checking Citation Format**\n\nValidating citation standards...', {
+            parse_mode: 'Markdown'
+          });
+          const citationCheck = await checkCitationFormat(text);
+          await ctx.reply(`📚 **Citation Analysis**\n\n${citationCheck}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'writing_arguments':
+          await ctx.reply('💪 **Analyzing Argument Strength**\n\nEvaluating persuasiveness...', {
+            parse_mode: 'Markdown'
+          });
+          const argAnalysis = await analyzeArgumentStrength(text);
+          await ctx.reply(`💪 **Argument Analysis**\n\n${argAnalysis}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'workflow_timeline':
+          await ctx.reply('📅 **Creating Project Timeline**\n\nGenerating milestone schedule...', {
+            parse_mode: 'Markdown'
+          });
+          const timeline = await createProjectTimeline(text, '3months');
+          await ctx.reply(`📅 **Project Timeline**\n\n${timeline}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'workflow_new_project':
+          await ctx.reply('➕ **Project Created**\n\nSetting up project structure...', {
+            parse_mode: 'Markdown'
+          });
+          const projectSetup = await createNewProject(text, ctx.session.studentId || 'default');
+          await ctx.reply(`➕ **New Project: ${text}**\n\n${projectSetup}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'collab_review':
+          await ctx.reply('👁️ **Setting Up Peer Review**\n\nCreating review framework...', {
+            parse_mode: 'Markdown'
+          });
+          const reviewSetup = await setupPeerReview(text);
+          await ctx.reply(`👁️ **Peer Review Setup**\n\n${reviewSetup}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'collab_experts':
+          await ctx.reply('🔍 **Finding Experts**\n\nSearching academic networks...', {
+            parse_mode: 'Markdown'
+          });
+          const experts = await findRelevantExperts(text);
+          await ctx.reply(`🔍 **Expert Recommendations**\n\n${experts}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'visual_citations':
+          await ctx.reply('📊 **Generating Citation Visualization**\n\nCreating impact charts...', {
+            parse_mode: 'Markdown'
+          });
+          const citationViz = await generateCitationVisualization(text);
+          await ctx.reply(`📊 **Citation Impact Visualization**\n\n${citationViz}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'visual_goals':
+          await ctx.reply('🎯 **Setting Up Goal Tracking**\n\nCreating progress visualization...', {
+            parse_mode: 'Markdown'
+          });
+          const goalTracker = await setupGoalTracking(text, ctx.session.studentId || 'default');
+          await ctx.reply(`🎯 **Goal Tracking Setup**\n\n${goalTracker}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        case 'visual_custom':
+          await ctx.reply('📋 **Generating Custom Chart**\n\nCreating visualization...', {
+            parse_mode: 'Markdown'
+          });
+          const customChart = await generateCustomChart(text);
+          await ctx.reply(`📋 **Custom Visualization**\n\n${customChart}`, {
+            parse_mode: 'Markdown'
+          });
+          break;
+          
+        default:
+          // Fallback to regular processing
+          ctx.session.messages = ctx.session.messages || [];
+          ctx.session.messages.push(text);
+          await ctx.reply('✅ Message added to your research request.');
+      }
+    } catch (error) {
+      console.error(`Input processing error for ${inputType}:`, error.message);
+      await ctx.reply('❌ Error processing your request. Please try again or contact support.');
+    }
+    return;
+  }
+  
+  // Regular text processing (legacy)
   ctx.session.messages = ctx.session.messages || [];
-  ctx.session.messages.push(`[OCR from image]: ${ocrText}`);
-  ctx.reply(`Image processed: ${ocrText.substring(0, 100)}... Added to request.`);
+  ctx.session.messages.push(text);
+  await ctx.reply('✅ Message added to your research request.');
 });
 
 // Handle voice notes (new improvement)
